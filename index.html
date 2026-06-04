@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Richard — Cientista de Dados</title>
+<meta name="description" content="Portfólio de ciência de dados de Richard — projetos, stack e experiência." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:        oklch(0.165 0.006 70);
+    --bg-2:      oklch(0.205 0.008 72);
+    --bg-3:      oklch(0.235 0.009 72);
+    --fg:        oklch(0.935 0.014 82);
+    --muted:     oklch(0.70 0.012 78);
+    --faint:     oklch(0.52 0.010 78);
+    --line:      oklch(0.31 0.008 72);
+    --line-soft: oklch(0.26 0.007 72);
+    --accent:    oklch(0.80 0.105 72);
+    --accent-dim:oklch(0.80 0.105 72 / 0.14);
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans:  "Archivo", system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --maxw: 1180px;
+    --pad: clamp(20px, 5vw, 72px);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--accent-dim); color:var(--fg); }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+
+  /* ---------- shared editorial bits ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:14px;
+  }
+  .eyebrow::before{
+    content:""; width:34px; height:1px; background:var(--accent); opacity:0.6;
+  }
+  .sec-num{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:var(--faint);
+  }
+  h1,h2,h3{ font-family:var(--serif); font-weight:400; margin:0; letter-spacing:-0.01em; }
+  .display{ font-size:clamp(48px, 9vw, 132px); line-height:0.98; letter-spacing:-0.025em; }
+  .h2{ font-size:clamp(32px, 5vw, 60px); line-height:1.02; letter-spacing:-0.02em; }
+  em, .italic{ font-style:italic; }
+  .accent{ color:var(--accent); }
+
+  section{ position:relative; }
+  .rule{ height:1px; background:var(--line-soft); border:0; margin:0; }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; inset:0 0 auto 0; z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:color-mix(in oklab, var(--bg) 72%, transparent);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, background .4s ease;
+  }
+  nav.scrolled{ border-bottom-color:var(--line-soft); }
+  .nav-in{
+    max-width:var(--maxw); margin-inline:auto; padding:18px var(--pad);
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{ font-family:var(--serif); font-size:21px; letter-spacing:-0.01em; }
+  .brand b{ font-weight:500; }
+  .nav-links{ display:flex; gap:30px; align-items:center; }
+  .nav-links a{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em;
+    color:var(--muted); transition:color .25s ease; position:relative;
+  }
+  .nav-links a:hover{ color:var(--fg); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-5px; width:0; height:1px;
+    background:var(--accent); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    border:1px solid var(--line); border-radius:100px; padding:7px 16px !important;
+    color:var(--fg) !important;
+  }
+  .nav-cta:hover{ border-color:var(--accent); }
+  @media (max-width:740px){ .nav-links a:not(.nav-cta){ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top:clamp(150px, 22vh, 240px); padding-bottom:clamp(70px,12vh,140px); }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; color:var(--muted);
+    margin-bottom:34px;
+  }
+  .status{ display:inline-flex; align-items:center; gap:9px; color:var(--fg); }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 0 var(--accent); animation:pulse 2.6s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--accent) 60%,transparent);} 70%{box-shadow:0 0 0 9px transparent;} 100%{box-shadow:0 0 0 0 transparent;} }
+  .hero h1{ margin-bottom:26px; }
+  .hero-sub{
+    max-width:46ch; font-size:clamp(18px,2.1vw,22px); line-height:1.55; color:var(--muted);
+    font-family:var(--serif); font-weight:300;
+  }
+  .hero-sub b{ color:var(--fg); font-weight:400; }
+  .scroll-cue{
+    margin-top:64px; font-family:var(--mono); font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--faint); display:flex; align-items:center; gap:12px;
+  }
+  .scroll-cue .bar{ width:1px; height:42px; background:linear-gradient(var(--accent),transparent); display:block; }
+
+  /* ---------- generic section header ---------- */
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:clamp(40px,6vw,72px); }
+  .sec-pad{ padding-block:clamp(80px,11vw,140px); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:clamp(40px,7vw,96px); align-items:start; }
+  .about-statement{ font-family:var(--serif); font-size:clamp(26px,3.4vw,42px); line-height:1.22; letter-spacing:-0.015em; }
+  .about-statement .accent{ font-style:italic; }
+  .about-body p{ color:var(--muted); margin:0 0 18px; max-width:50ch; }
+  .about-body p:last-child{ margin-bottom:0; }
+  .portrait{ aspect-ratio:4/5; }
+  .about-meta{ margin-top:30px; display:grid; gap:0; border-top:1px solid var(--line-soft); }
+  .about-meta .row{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft); font-size:14.5px; }
+  .about-meta .k{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; color:var(--faint); text-transform:uppercase; }
+  .about-meta .v{ color:var(--fg); text-align:right; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* image placeholder */
+  .ph{
+    position:relative; width:100%; border:1px solid var(--line-soft); border-radius:3px;
+    background-color:var(--bg-2);
+    background-image:repeating-linear-gradient(135deg,
+      transparent 0 11px,
+      color-mix(in oklab,var(--line) 60%, transparent) 11px 12px);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .ph span{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--faint); background:var(--bg); padding:6px 12px; border:1px solid var(--line-soft);
+    border-radius:100px;
+  }
+
+  /* ---------- projects ---------- */
+  .projects{ display:grid; gap:0; }
+  .project{
+    display:grid; grid-template-columns:0.42fr 0.58fr; gap:clamp(28px,5vw,72px);
+    padding:clamp(36px,5vw,60px) 0; border-top:1px solid var(--line-soft);
+    align-items:center;
+  }
+  .project:last-child{ border-bottom:1px solid var(--line-soft); }
+  .project .pjt-media .ph{ aspect-ratio:16/11; }
+  .pjt-index{ font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:0.1em; }
+  .pjt-title{ font-family:var(--serif); font-size:clamp(28px,3.5vw,42px); line-height:1.05; letter-spacing:-0.02em; margin:14px 0 16px; }
+  .pjt-desc{ color:var(--muted); max-width:52ch; margin:0 0 22px; }
+  .pjt-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+  .tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:var(--muted);
+    border:1px solid var(--line-soft); border-radius:100px; padding:5px 11px;
+  }
+  .pjt-link{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; color:var(--fg);
+    display:inline-flex; align-items:center; gap:9px; border-bottom:1px solid var(--line);
+    padding-bottom:3px; transition:gap .25s ease, border-color .25s ease;
+  }
+  .pjt-link .arr{ color:var(--accent); transition:transform .25s ease; }
+  .pjt-link:hover{ gap:14px; border-color:var(--accent); }
+  .pjt-link:hover .arr{ transform:translateX(3px); }
+  .project:nth-child(even) .pjt-media{ order:2; }
+  @media (max-width:820px){
+    .project{ grid-template-columns:1fr; gap:24px; }
+    .project:nth-child(even) .pjt-media{ order:0; }
+  }
+
+  /* ---------- stack ---------- */
+  .stack-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
+  .stack-col{ background:var(--bg); padding:28px 26px; }
+  .stack-col h3{ font-family:var(--mono); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .stack-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+  .stack-col li{ font-size:15.5px; color:var(--fg); display:flex; align-items:baseline; gap:10px; }
+  .stack-col li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--line); flex:none; transform:translateY(-2px); }
+  @media (max-width:900px){ .stack-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .stack-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- experience timeline ---------- */
+  .timeline{ display:grid; gap:0; }
+  .xp{
+    display:grid; grid-template-columns:170px 1fr; gap:clamp(20px,4vw,56px);
+    padding:30px 0; border-top:1px solid var(--line-soft);
+  }
+  .xp:last-child{ border-bottom:1px solid var(--line-soft); }
+  .xp-when{ font-family:var(--mono); font-size:13px; color:var(--faint); letter-spacing:0.03em; padding-top:5px; }
+  .xp-role{ font-family:var(--serif); font-size:clamp(22px,2.6vw,30px); line-height:1.1; letter-spacing:-0.01em; }
+  .xp-org{ color:var(--accent); font-size:14.5px; font-family:var(--mono); letter-spacing:0.02em; margin:7px 0 13px; }
+  .xp-desc{ color:var(--muted); max-width:60ch; margin:0; }
+  @media (max-width:640px){ .xp{ grid-template-columns:1fr; gap:8px; } }
+
+  /* ---------- contact ---------- */
+  .contact{ padding-block:clamp(90px,13vw,180px); }
+  .contact .h2{ max-width:18ch; margin-bottom:36px; }
+  .contact-mail{
+    font-family:var(--serif); font-size:clamp(28px,5vw,64px); letter-spacing:-0.02em;
+    display:inline-block; line-height:1.05; border-bottom:1px solid var(--line);
+    padding-bottom:6px; transition:border-color .3s ease, color .3s ease;
+  }
+  .contact-mail:hover{ border-color:var(--accent); color:var(--accent); }
+  .socials{ display:flex; flex-wrap:wrap; gap:14px 34px; margin-top:48px; }
+  .socials a{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.04em; color:var(--muted);
+    display:inline-flex; align-items:center; gap:9px; transition:color .25s ease;
+  }
+  .socials a .arr{ color:var(--faint); transition:transform .25s ease, color .25s ease; }
+  .socials a:hover{ color:var(--fg); }
+  .socials a:hover .arr{ color:var(--accent); transform:translate(2px,-2px); }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--line-soft); }
+  .foot-in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:30px var(--pad); max-width:var(--maxw); margin-inline:auto; }
+  .foot-in span{ font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:0.04em; }
+  .to-top{ cursor:pointer; }
+  .to-top:hover{ color:var(--accent); }
+
+  /* ---------- reveal ---------- */
+  .has-js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .has-js .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } .dot{ animation:none; } html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">Richard<b>.</b></a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#stack">Stack</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato" class="nav-cta">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <header class="hero" data-screen-label="Hero">
+    <div class="wrap">
+      <div class="hero-meta reveal">
+        <span class="status"><span class="dot"></span> Disponível para projetos</span>
+        <span>São Paulo, Brasil</span>
+        <span>Cientista de Dados Pleno</span>
+      </div>
+      <h1 class="display reveal">Transformo dados<br />em <em class="accent">decisões</em>.</h1>
+      <p class="hero-sub reveal">Sou <b>Richard</b>, cientista de dados focado em modelagem preditiva, análise estatística e produtos de dados que geram impacto real no negócio.</p>
+      <div class="scroll-cue reveal"><span class="bar"></span> Role para explorar</div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="sobre" class="sec-pad" data-screen-label="Sobre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Sobre</span>
+        <span class="sec-num">01 / 05</span>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-statement">Acredito que bons modelos começam com <span class="accent">boas perguntas</span> — e que o valor da ciência de dados está em traduzir complexidade em clareza.</p>
+        </div>
+        <div class="about-body reveal">
+          <p>Trabalho na interseção entre estatística, engenharia e produto. Nos últimos anos venho construindo pipelines de dados, modelos de machine learning em produção e dashboards que ajudam times a tomar decisões com confiança.</p>
+          <p>[Edite este parágrafo] Conte aqui um pouco da sua trajetória: formação, áreas de atuação preferidas, o tipo de problema que mais te motiva e o impacto que você busca gerar.</p>
+          <div class="about-meta">
+            <div class="row"><span class="k">Foco</span><span class="v">ML · Estatística · Analytics</span></div>
+            <div class="row"><span class="k">Experiência</span><span class="v">+5 anos</span></div>
+            <div class="row"><span class="k">Idiomas</span><span class="v">Português · Inglês</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projetos" class="sec-pad" style="background:var(--bg-2);" data-screen-label="Projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Projetos em destaque</span>
+        <span class="sec-num">02 / 05</span>
+      </div>
+      <div class="projects">
+
+        <article class="project reveal">
+          <div class="pjt-media"><div class="ph"><span>Data viz / dashboard</span></div></div>
+          <div class="pjt-body">
+            <span class="pjt-index">P.01</span>
+            <h3 class="pjt-title">Previsão de Churn</h3>
+            <p class="pjt-desc">[Edite] Modelo de classificação para prever cancelamento de clientes, reduzindo o churn em X% e priorizando ações de retenção com base em probabilidade de saída.</p>
+            <div class="pjt-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SQL</span></div>
+            <a class="pjt-link" href="#">Ver estudo de caso <span class="arr">→</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="pjt-media"><div class="ph"><span>Notebook / gráfico</span></div></div>
+          <div class="pjt-body">
+            <span class="pjt-index">P.02</span>
+            <h3 class="pjt-title">Segmentação de Clientes</h3>
+            <p class="pjt-desc">[Edite] Clusterização não-supervisionada para identificar perfis de consumo e direcionar campanhas de marketing personalizadas com maior conversão.</p>
+            <div class="pjt-tags"><span class="tag">Pandas</span><span class="tag">K-Means</span><span class="tag">Power BI</span></div>
+            <a class="pjt-link" href="#">Ver no GitHub <span class="arr">→</span></a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="pjt-media"><div class="ph"><span>Pipeline / API</span></div></div>
+          <div class="pjt-body">
+            <span class="pjt-index">P.03</span>
+            <h3 class="pjt-title">Forecast de Demanda</h3>
+            <p class="pjt-desc">[Edite] Pipeline de previsão de séries temporais para planejamento de estoque, servido via API e atualizado diariamente em produção.</p>
+            <div class="pjt-tags"><span class="tag">Prophet</span><span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
+            <a class="pjt-link" href="#">Ver estudo de caso <span class="arr">→</span></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="sec-pad" data-screen-label="Stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Stack &amp; Ferramentas</span>
+        <span class="sec-num">03 / 05</span>
+      </div>
+      <div class="stack-grid reveal">
+        <div class="stack-col">
+          <h3>Linguagens</h3>
+          <ul><li>Python</li><li>SQL</li><li>R</li><li>Scala</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>ML &amp; Dados</h3>
+          <ul><li>scikit-learn</li><li>TensorFlow</li><li>PyTorch</li><li>Pandas / NumPy</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Infra &amp; Eng</h3>
+          <ul><li>Airflow</li><li>Spark</li><li>Docker</li><li>AWS / GCP</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Visualização</h3>
+          <ul><li>Power BI</li><li>Tableau</li><li>Plotly</li><li>Streamlit</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experiencia" class="sec-pad" style="background:var(--bg-2);" data-screen-label="Experiência">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Experiência</span>
+        <span class="sec-num">04 / 05</span>
+      </div>
+      <div class="timeline">
+        <div class="xp reveal">
+          <div class="xp-when">2023 — Presente</div>
+          <div>
+            <div class="xp-role">Cientista de Dados Pleno</div>
+            <div class="xp-org">[Empresa]</div>
+            <p class="xp-desc">[Edite] Descreva suas principais responsabilidades e conquistas: modelos colocados em produção, métricas de impacto, times com quem colaborou.</p>
+          </div>
+        </div>
+        <div class="xp reveal">
+          <div class="xp-when">2021 — 2023</div>
+          <div>
+            <div class="xp-role">Analista de Dados</div>
+            <div class="xp-org">[Empresa]</div>
+            <p class="xp-desc">[Edite] Construção de dashboards, análises exploratórias e automação de relatórios que apoiaram decisões estratégicas.</p>
+          </div>
+        </div>
+        <div class="xp reveal">
+          <div class="xp-when">2019 — 2021</div>
+          <div>
+            <div class="xp-role">Formação &amp; Início</div>
+            <div class="xp-org">[Instituição / Certificações]</div>
+            <p class="xp-desc">[Edite] Graduação, especializações e certificações relevantes (ex: Bacharelado em Estatística, certificações em cloud e ML).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contato" class="contact" data-screen-label="Contato">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Contato</span>
+        <span class="sec-num">05 / 05</span>
+      </div>
+      <h2 class="h2 reveal">Vamos construir algo <em class="accent">orientado a dados</em> juntos.</h2>
+      <a class="contact-mail reveal" href="/cdn-cgi/l/email-protection#7b081e0e561e161a12173b1e031e160b171455181416"><span class="__cf_email__" data-cfemail="661503134b030b070f0a26031e030b160a094805090b">[email&#160;protected]</span></a>
+      <div class="socials reveal">
+        <a href="#" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a href="#" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+        <a href="#" target="_blank" rel="noopener">Kaggle <span class="arr">↗</span></a>
+        <a href="#" target="_blank" rel="noopener">Currículo (PDF) <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Richard — Cientista de Dados</span>
+    <span class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao topo ↑</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  // enable reveal styling only when JS is present (so no-JS users still see content)
+  document.documentElement.classList.add('has-js');
+
+  // scroll reveal via bounding rect (robust across environments)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  reveals.forEach((el) => {
+    const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 3) * 80 + 'ms';
+  });
+  function revealInView(){
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    for (let i = reveals.length - 1; i >= 0; i--){
+      const el = reveals[i];
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.9 && r.bottom > 0){ el.classList.add('in'); reveals.splice(i, 1); }
+    }
+  }
+  revealInView();
+  window.addEventListener('scroll', revealInView, { passive:true });
+  window.addEventListener('resize', revealInView);
+  window.addEventListener('load', revealInView);
+</script>
+</body>
+</html>
