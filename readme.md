@@ -7,5 +7,4 @@ Site de página única (one-page), tema escuro editorial, em português. HTML/CS
 └── index.html   ← o site inteiro (auto-suficiente)
 ```
 
----
-
+- https://richardguilhermeds.github.io/portfolio/
