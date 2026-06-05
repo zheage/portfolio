@@ -142,6 +142,23 @@
   .about-body p{ color:var(--muted); margin:0 0 18px; max-width:50ch; }
   .about-body p:last-child{ margin-bottom:0; }
   .portrait{ aspect-ratio:4/5; }
+  .about-portrait{
+    margin-top:36px; max-width:300px; width:100%;
+    border:1px solid var(--line-soft); border-radius:4px; overflow:hidden;
+    background:var(--bg-2);
+  }
+  .about-portrait img{
+    width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 22%;
+    display:block; filter:grayscale(0.32) contrast(1.02);
+    transition:filter .5s ease, transform 4s ease;
+  }
+  .about-portrait:hover img{ filter:grayscale(0) contrast(1); }
+  .about-portrait figcaption{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:var(--faint);
+    padding:11px 14px; border-top:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:12px;
+  }
+  .about-portrait figcaption b{ color:var(--fg); font-weight:500; }
+  @media (max-width:860px){ .about-portrait{ max-width:240px; } }
   .about-meta{ margin-top:30px; display:grid; gap:0; border-top:1px solid var(--line-soft); }
   .about-meta .row{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line-soft); font-size:14.5px; }
   .about-meta .k{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; color:var(--faint); text-transform:uppercase; }
@@ -172,6 +189,7 @@
   }
   .project:last-child{ border-bottom:1px solid var(--line-soft); }
   .project .pjt-media .ph{ aspect-ratio:16/11; }
+  .pjt-img{ width:100%; aspect-ratio:16/11; object-fit:contain; background:#0c0c0c; border:1px solid var(--line-soft); border-radius:3px; }
   .pjt-index{ font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:0.1em; }
   .pjt-title{ font-family:var(--serif); font-size:clamp(28px,3.5vw,42px); line-height:1.05; letter-spacing:-0.02em; margin:14px 0 16px; }
   .pjt-desc{ color:var(--muted); max-width:52ch; margin:0 0 22px; }
@@ -194,15 +212,27 @@
     .project:nth-child(even) .pjt-media{ order:0; }
   }
 
+  /* ---------- writing / posts ---------- */
+  .posts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
+  .post{ background:var(--bg); padding:30px 30px 26px; display:flex; flex-direction:column; gap:14px; transition:background .3s ease; }
+  .post:hover{ background:var(--bg-3); }
+  .post-kicker{ display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:var(--mono); font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
+  .post-kicker .when{ color:var(--faint); letter-spacing:0.04em; }
+  .post-title{ font-family:var(--serif); font-size:clamp(22px,2.5vw,28px); line-height:1.15; letter-spacing:-0.01em; }
+  .post-excerpt{ color:var(--muted); font-size:15px; margin:0; max-width:46ch; }
+  .post-link{ margin-top:auto; font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; color:var(--fg); display:inline-flex; align-items:center; gap:8px; }
+  .post-link .arr{ color:var(--faint); transition:transform .25s ease, color .25s ease; }
+  .post:hover .post-link .arr{ color:var(--accent); transform:translate(2px,-2px); }
+  @media (max-width:680px){ .posts{ grid-template-columns:1fr; } }
+
   /* ---------- stack ---------- */
-  .stack-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
+  .stack-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
   .stack-col{ background:var(--bg); padding:28px 26px; }
   .stack-col h3{ font-family:var(--mono); font-weight:500; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
   .stack-col ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; }
   .stack-col li{ font-size:15.5px; color:var(--fg); display:flex; align-items:baseline; gap:10px; }
   .stack-col li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--line); flex:none; transform:translateY(-2px); }
-  @media (max-width:900px){ .stack-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:480px){ .stack-grid{ grid-template-columns:1fr; } }
+  @media (max-width:760px){ .stack-grid{ grid-template-columns:1fr; } }
 
   /* ---------- experience timeline ---------- */
   .timeline{ display:grid; gap:0; }
@@ -258,6 +288,8 @@
       <a href="#projetos">Projetos</a>
       <a href="#stack">Stack</a>
       <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#escrita">Escrita</a>
       <a href="#contato" class="nav-cta">Contato</a>
     </div>
   </div>
@@ -269,12 +301,11 @@
   <header class="hero" data-screen-label="Hero">
     <div class="wrap">
       <div class="hero-meta reveal">
-        <span class="status"><span class="dot"></span> Disponível para projetos</span>
         <span>São Paulo, Brasil</span>
-        <span>Cientista de Dados Pleno</span>
+        <span>Cientista de Dados · Risco de Crédito</span>
       </div>
-      <h1 class="display reveal">Transformo dados<br />em <em class="accent">decisões</em>.</h1>
-      <p class="hero-sub reveal">Sou <b>Richard</b>, cientista de dados focado em modelagem preditiva, análise estatística e produtos de dados que geram impacto real no negócio.</p>
+      <h1 class="display reveal">Modelo risco<br />em <em class="accent">decisões</em>.</h1>
+      <p class="hero-sub reveal">Sou <b>Richard Guilherme</b>, cientista de dados em risco de crédito. Construo modelos de <b>PD, LGD e EAD</b> aderentes à Res. BCB 4.966/2021 e ao IFRS 9, usando PySpark no ambiente Databricks.</p>
       <div class="scroll-cue reveal"><span class="bar"></span> Role para explorar</div>
     </div>
   </header>
@@ -284,19 +315,23 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Sobre</span>
-        <span class="sec-num">01 / 05</span>
+        <span class="sec-num">01 / 07</span>
       </div>
       <div class="about-grid">
         <div class="reveal">
-          <p class="about-statement">Acredito que bons modelos começam com <span class="accent">boas perguntas</span> — e que o valor da ciência de dados está em traduzir complexidade em clareza.</p>
+          <p class="about-statement">Modelos de crédito precisam ser <span class="accent">defensáveis</span> — não só precisos. Construo decisões que se sustentam frente ao regulador.</p>
+          <figure class="about-portrait">
+            <img src="img/richard.png" alt="Richard Guilherme Dos Santos" />
+            <figcaption><b>Richard Guilherme</b><span>São Paulo, BR</span></figcaption>
+          </figure>
         </div>
         <div class="about-body reveal">
-          <p>Trabalho na interseção entre estatística, engenharia e produto. Nos últimos anos venho construindo pipelines de dados, modelos de machine learning em produção e dashboards que ajudam times a tomar decisões com confiança.</p>
-          <p>[Edite este parágrafo] Conte aqui um pouco da sua trajetória: formação, áreas de atuação preferidas, o tipo de problema que mais te motiva e o impacto que você busca gerar.</p>
+          <p>Cientista de dados em risco de crédito, atuando com modelos clássicos e de machine learning. Construo modelos de PD, LGD e EAD aderentes à Resolução BCB 4.966/2021 e ao IFRS 9 em PySpark usando a plataforma Databricks, com governança em Unity Catalog e foco em decisões defensáveis frente ao regulador.</p>
+          <p>Trabalho na interseção entre ciência de dados, estatística, engenharia de dados e regulação — desenhando pipelines em arquitetura medalhão, validando modelos e garantindo sua estabilidade e interpretabilidade após a implementação, com rastreabilidade ponta a ponta.</p>
           <div class="about-meta">
-            <div class="row"><span class="k">Foco</span><span class="v">ML · Estatística · Analytics</span></div>
-            <div class="row"><span class="k">Experiência</span><span class="v">+5 anos</span></div>
-            <div class="row"><span class="k">Idiomas</span><span class="v">Português · Inglês</span></div>
+            <div class="row"><span class="k">Foco</span><span class="v">Risco de Crédito · PD / LGD / EAD</span></div>
+            <div class="row"><span class="k">Regulação</span><span class="v">Res. BCB 4.966 · 352 · IFRS 9</span></div>
+            <div class="row"><span class="k">Plataforma</span><span class="v">PySpark · Databricks</span></div>
           </div>
         </div>
       </div>
@@ -307,41 +342,19 @@
   <section id="projetos" class="sec-pad" style="background:var(--bg-2);" data-screen-label="Projetos">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Projetos em destaque</span>
-        <span class="sec-num">02 / 05</span>
+        <span class="eyebrow">Projeto em destaque</span>
+        <span class="sec-num">02 / 07</span>
       </div>
       <div class="projects">
 
         <article class="project reveal">
-          <div class="pjt-media"><div class="ph"><span>Data viz / dashboard</span></div></div>
+          <div class="pjt-media"><img class="pjt-img" src="img/yggdrasil.png" alt="Emblema da árvore-mundo Yggdrasil" /></div>
           <div class="pjt-body">
             <span class="pjt-index">P.01</span>
-            <h3 class="pjt-title">Previsão de Churn</h3>
-            <p class="pjt-desc">[Edite] Modelo de classificação para prever cancelamento de clientes, reduzindo o churn em X% e priorizando ações de retenção com base em probabilidade de saída.</p>
-            <div class="pjt-tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SQL</span></div>
-            <a class="pjt-link" href="#">Ver estudo de caso <span class="arr">→</span></a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="pjt-media"><div class="ph"><span>Notebook / gráfico</span></div></div>
-          <div class="pjt-body">
-            <span class="pjt-index">P.02</span>
-            <h3 class="pjt-title">Segmentação de Clientes</h3>
-            <p class="pjt-desc">[Edite] Clusterização não-supervisionada para identificar perfis de consumo e direcionar campanhas de marketing personalizadas com maior conversão.</p>
-            <div class="pjt-tags"><span class="tag">Pandas</span><span class="tag">K-Means</span><span class="tag">Power BI</span></div>
-            <a class="pjt-link" href="#">Ver no GitHub <span class="arr">→</span></a>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="pjt-media"><div class="ph"><span>Pipeline / API</span></div></div>
-          <div class="pjt-body">
-            <span class="pjt-index">P.03</span>
-            <h3 class="pjt-title">Forecast de Demanda</h3>
-            <p class="pjt-desc">[Edite] Pipeline de previsão de séries temporais para planejamento de estoque, servido via API e atualizado diariamente em produção.</p>
-            <div class="pjt-tags"><span class="tag">Prophet</span><span class="tag">Airflow</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
-            <a class="pjt-link" href="#">Ver estudo de caso <span class="arr">→</span></a>
+            <h3 class="pjt-title">Yggdrasil</h3>
+            <p class="pjt-desc">Repositório pessoal de ciência de dados que toma a árvore-mundo nórdica como metáfora de organização: cresce a partir de três raízes — <b>estatística</b>, <b>machine learning</b> e <b>tutoriais</b> — reunidas num único lugar onde esses três mundos se sustentam mutuamente.</p>
+            <div class="pjt-tags"><span class="tag">Python</span><span class="tag">Estatística</span><span class="tag">Machine Learning</span><span class="tag">Tutoriais</span></div>
+            <a class="pjt-link" href="https://github.com/zheage/Yggdrasil-Project" target="_blank" rel="noopener">Ver no GitHub <span class="arr">→</span></a>
           </div>
         </article>
 
@@ -354,24 +367,20 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Stack &amp; Ferramentas</span>
-        <span class="sec-num">03 / 05</span>
+        <span class="sec-num">03 / 07</span>
       </div>
       <div class="stack-grid reveal">
         <div class="stack-col">
           <h3>Linguagens</h3>
-          <ul><li>Python</li><li>SQL</li><li>R</li><li>Scala</li></ul>
+          <ul><li>Python</li><li>SQL</li><li>R</li><li>SAS</li></ul>
         </div>
         <div class="stack-col">
           <h3>ML &amp; Dados</h3>
-          <ul><li>scikit-learn</li><li>TensorFlow</li><li>PyTorch</li><li>Pandas / NumPy</li></ul>
+          <ul><li>PySpark</li><li>scikit-learn</li><li>Pandas / NumPy</li><li>Seaborn / Matplotlib</li></ul>
         </div>
         <div class="stack-col">
           <h3>Infra &amp; Eng</h3>
-          <ul><li>Airflow</li><li>Spark</li><li>Docker</li><li>AWS / GCP</li></ul>
-        </div>
-        <div class="stack-col">
-          <h3>Visualização</h3>
-          <ul><li>Power BI</li><li>Tableau</li><li>Plotly</li><li>Streamlit</li></ul>
+          <ul><li>Databricks</li><li>Estrutura medallion</li><li>Data pipelines</li><li>Streamlit</li></ul>
         </div>
       </div>
     </div>
@@ -382,33 +391,85 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Experiência</span>
-        <span class="sec-num">04 / 05</span>
+        <span class="sec-num">04 / 07</span>
       </div>
       <div class="timeline">
         <div class="xp reveal">
-          <div class="xp-when">2023 — Presente</div>
+          <div class="xp-when">out 2025 — Presente</div>
           <div>
-            <div class="xp-role">Cientista de Dados Pleno</div>
-            <div class="xp-org">[Empresa]</div>
-            <p class="xp-desc">[Edite] Descreva suas principais responsabilidades e conquistas: modelos colocados em produção, métricas de impacto, times com quem colaborou.</p>
+            <div class="xp-role">Data Scientist II</div>
+            <div class="xp-org">Bradesco · Osasco, SP</div>
+            <p class="xp-desc">Modelagem de parâmetros de risco de crédito (PD e LGD) sob a Resolução BCB 4.966/2021, traduzindo exigência regulatória em pipelines estatisticamente rigorosos e auditáveis.</p>
           </div>
         </div>
         <div class="xp reveal">
-          <div class="xp-when">2021 — 2023</div>
+          <div class="xp-when">abr 2024 — out 2025</div>
           <div>
-            <div class="xp-role">Analista de Dados</div>
-            <div class="xp-org">[Empresa]</div>
-            <p class="xp-desc">[Edite] Construção de dashboards, análises exploratórias e automação de relatórios que apoiaram decisões estratégicas.</p>
+            <div class="xp-role">Data Scientist I</div>
+            <div class="xp-org">Bradesco · Osasco, SP</div>
+            <p class="xp-desc">Desenvolvimento de modelos de PD e LGD aderentes à Res. BCB 4.966/2021, com documentação rastreável para auditoria e reguladores; análise exploratória de carteiras, estudos de prazos esperados (lifetime) como insumo para ECL sob IFRS 9 e estratégias de retroalimentação de modelos. Stack: Python · PySpark · Databricks · SQL.</p>
           </div>
         </div>
         <div class="xp reveal">
-          <div class="xp-when">2019 — 2021</div>
+          <div class="xp-when">mar 2023 — mar 2024</div>
           <div>
-            <div class="xp-role">Formação &amp; Início</div>
-            <div class="xp-org">[Instituição / Certificações]</div>
-            <p class="xp-desc">[Edite] Graduação, especializações e certificações relevantes (ex: Bacharelado em Estatística, certificações em cloud e ML).</p>
+            <div class="xp-role">Analytical Consulting Researcher I</div>
+            <div class="xp-org">StepWise · São Carlos, SP</div>
+            <p class="xp-desc">Pesquisa e consultoria analítica aplicada, com desenvolvimento de modelos estatísticos e análises de dados para apoiar decisões de clientes.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="formacao" class="sec-pad" data-screen-label="Formação">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Formação acadêmica</span>
+        <span class="sec-num">05 / 07</span>
+      </div>
+      <div class="timeline">
+        <div class="xp reveal">
+          <div class="xp-when">2022 — 2024</div>
+          <div>
+            <div class="xp-role">Mestrado em Estatística</div>
+            <div class="xp-org">ICMC — USP · São Carlos</div>
+            <p class="xp-desc">Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo.</p>
+          </div>
+        </div>
+        <div class="xp reveal">
+          <div class="xp-when">2018 — 2022</div>
+          <div>
+            <div class="xp-role">Bacharelado em Matemática</div>
+            <div class="xp-org">UNESP</div>
+            <p class="xp-desc">Universidade Estadual Paulista “Júlio de Mesquita Filho”.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="escrita" class="sec-pad" style="background:var(--bg-2);" data-screen-label="Escrita">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">No LinkedIn</span>
+        <span class="sec-num">06 / 07</span>
+      </div>
+      <div class="posts">
+        <article class="post reveal">
+          <div class="post-kicker"><span>Publicação</span><span class="when">nov 2024</span></div>
+          <h3 class="post-title">Aprenda SQL</h3>
+          <p class="post-excerpt">A habilidade mais simples — e mais decisiva — que aprendi para ciência de dados. Cerca de 70–80% do meu trabalho é SQL: análise de público e produto e preparação de bases e variáveis para modelagem. Um tutorial de 2h já abre a porta; o resto vem com a necessidade.</p>
+          <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7262400057885270016/" target="_blank" rel="noopener">Ler no LinkedIn <span class="arr">↗</span></a>
+        </article>
+        <article class="post reveal">
+          <div class="post-kicker"><span>Publicação</span><span class="when">set 2025</span></div>
+          <h3 class="post-title">Preciso saber cálculo para ser cientista de dados?</h3>
+          <p class="post-excerpt">Tecnicamente, não — mas faz diferença. Sem os fundamentos de estatística e matemática, você aplica modelos sem entender por que funcionam, nem como testar sua eficácia e estabilidade. Dá para trabalhar sem, mas sempre vai faltar algo.</p>
+          <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7376261595993202688/" target="_blank" rel="noopener">Ler no LinkedIn <span class="arr">↗</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -418,14 +479,13 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">Contato</span>
-        <span class="sec-num">05 / 05</span>
+        <span class="sec-num">07 / 07</span>
       </div>
       <h2 class="h2 reveal">Vamos construir algo <em class="accent">orientado a dados</em> juntos.</h2>
-      <a class="contact-mail reveal" href="/cdn-cgi/l/email-protection#7b081e0e561e161a12173b1e031e160b171455181416"><span class="__cf_email__" data-cfemail="661503134b030b070f0a26031e030b160a094805090b">[email&#160;protected]</span></a>
+      <a class="contact-mail reveal" href="/cdn-cgi/l/email-protection#bac8d3d9d2dbc8de94ddcfd3d6d2dfc8d7df94dedfccfaddd7dbd3d694d9d5d7"><span class="__cf_email__" data-cfemail="493b202a21283b2d672e3c2025212c3b242c672d2c3f092e24282025672a2624">[email&#160;protected]</span></a>
       <div class="socials reveal">
-        <a href="#" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
-        <a href="#" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-        <a href="#" target="_blank" rel="noopener">Kaggle <span class="arr">↗</span></a>
+        <a href="https://www.linkedin.com/in/richard-guilherme-da/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a href="https://github.com/zheage" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
         <a href="#" target="_blank" rel="noopener">Currículo (PDF) <span class="arr">↗</span></a>
       </div>
     </div>
