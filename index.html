@@ -213,7 +213,7 @@
   }
 
   /* ---------- writing / posts ---------- */
-  .posts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
+  .posts{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden; }
   .post{ background:var(--bg); padding:30px 30px 26px; display:flex; flex-direction:column; gap:14px; transition:background .3s ease; }
   .post:hover{ background:var(--bg-3); }
   .post-kicker{ display:flex; align-items:center; justify-content:space-between; gap:12px; font-family:var(--mono); font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
@@ -223,6 +223,7 @@
   .post-link{ margin-top:auto; font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; color:var(--fg); display:inline-flex; align-items:center; gap:8px; }
   .post-link .arr{ color:var(--faint); transition:transform .25s ease, color .25s ease; }
   .post:hover .post-link .arr{ color:var(--accent); transform:translate(2px,-2px); }
+  @media (max-width:880px){ .posts{ grid-template-columns:1fr 1fr; } }
   @media (max-width:680px){ .posts{ grid-template-columns:1fr; } }
 
   /* ---------- stack ---------- */
@@ -470,6 +471,12 @@
           <p class="post-excerpt">Tecnicamente, não — mas faz diferença. Sem os fundamentos de estatística e matemática, você aplica modelos sem entender por que funcionam, nem como testar sua eficácia e estabilidade. Dá para trabalhar sem, mas sempre vai faltar algo.</p>
           <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7376261595993202688/" target="_blank" rel="noopener">Ler no LinkedIn <span class="arr">↗</span></a>
         </article>
+        <article class="post reveal">
+          <div class="post-kicker"><span>Publicação</span><span class="when">abr 2026</span></div>
+          <h3 class="post-title">O que é um cientista de dados em recuperação?</h3>
+          <p class="post-excerpt">Termo do livro “Fundamentos de Engenharia de Dados”: cientistas que, pela maturidade da área ou da empresa, acabam atuando em projetos de engenharia. Mais cedo ou mais tarde todo cientista lida com bases de várias fontes — e aprender parte desse universo se torna inevitável para o trabalho deslanchar.</p>
+          <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7451425411281960960/" target="_blank" rel="noopener">Ler no LinkedIn <span class="arr">↗</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -482,7 +489,6 @@
         <span class="sec-num">07 / 07</span>
       </div>
       <h2 class="h2 reveal">Vamos construir algo <em class="accent">orientado a dados</em> juntos.</h2>
-      <a class="contact-mail reveal" href="/cdn-cgi/l/email-protection#bac8d3d9d2dbc8de94ddcfd3d6d2dfc8d7df94dedfccfaddd7dbd3d694d9d5d7"><span class="__cf_email__" data-cfemail="493b202a21283b2d672e3c2025212c3b242c672d2c3f092e24282025672a2624">[email&#160;protected]</span></a>
       <div class="socials reveal">
         <a href="https://www.linkedin.com/in/richard-guilherme-da/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
         <a href="https://github.com/zheage" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
@@ -500,7 +506,7 @@
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
   // nav border on scroll
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
